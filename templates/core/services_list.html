@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h4 m-0">Услуги</h1>
+  <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#serviceCreateModal">+ Добавить</button>
+</div>
+
+<div class="modal fade" id="serviceCreateModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <form method="post" action="{% url 'services_quick_create' %}" class="modal-content">
+      {% csrf_token %}
+      <div class="modal-header">
+        <h5 class="modal-title">Новая услуга</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <label class="form-label">Название</label>
+          {{ service_form.name }}
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Длительность (мин)</label>
+          {{ service_form.duration_min }}
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Цена</label>
+          {{ service_form.price }}
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Мастера (обязательно)</label>
+          <select name="masters" multiple size="6" class="form-select" required>
+            {% for m in service_form.fields.masters.queryset %}
+            <option value="{{ m.id }}">{{ m.full_name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+        <button type="submit" class="btn btn-primary">Сохранить</button>
+      </div>
+    </form>
+  </div>
+</div>
+</div>
+
+<div class="table-responsive bg-white rounded shadow-sm">
+  <table class="table table-hover align-middle mb-0">
+    <thead>
+      <tr>
+        <th>Название</th>
+        <th>Длительность</th>
+        <th>Цена</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for x in object_list %}
+      <tr>
+        <td>{{ x.name }}</td>
+        <td>{{ x.duration_min }} мин</td>
+        <td>{{ x.price }} руб.</td>
+        <td class="text-end">
+          <a class="btn btn-sm btn-outline-secondary" href="{% url 'services_edit' x.pk %}">Изменить</a>
+          <a class="btn btn-sm btn-outline-danger" href="{% url 'services_delete' x.pk %}">Удалить</a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="4" class="text-center text-muted">Нет услуг</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

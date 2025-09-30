@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h4 m-0">Клиенты</h1>
+  <a class="btn btn-primary" href="{% url 'clients_create' %}">+ Добавить</a>
+</div>
+
+<div class="table-responsive bg-white rounded shadow-sm">
+  <table class="table table-hover align-middle mb-0">
+    <thead><tr><th>ФИО</th><th>Телефон</th><th>Последний визит</th><th>Следующий визит</th><th>Всего визитов (по номеру)</th><th></th></tr></thead>
+    <tbody>
+      {% for x in object_list %}
+      <tr>
+        <td>{{ x.full_name }}</td>
+        <td>{{ x.phone }}</td>
+        <td>{{ x.last_visit|date:'d.m.Y H:i'|default:'—' }}</td>
+        <td>{{ x.next_visit|date:'d.m.Y H:i'|default:'—' }}</td>
+        <td>{{ x.visits_by_phone|default:'0' }}</td>
+        <td class="text-end">
+          <a class="btn btn-sm btn-outline-secondary" href="{% url 'clients_edit' x.pk %}">Изменить</a>
+          <a class="btn btn-sm btn-outline-danger" href="{% url 'clients_delete' x.pk %}">Удалить</a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="3" class="text-center text-muted">Нет клиентов</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% if is_paginated %}
+<nav class="mt-3">
+  <ul class="pagination">
+    {% if page_obj.has_previous %}
+      <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">Назад</a></li>
+    {% endif %}
+    <li class="page-item active"><span class="page-link">{{ page_obj.number }}</span></li>
+    {% if page_obj.has_next %}
+      <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">Вперед</a></li>
+    {% endif %}
+  </ul>
+</nav>
+{% endif %}
+{% endblock %}

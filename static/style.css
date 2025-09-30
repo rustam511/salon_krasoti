@@ -1,0 +1,173 @@
+/* ====== Базовые переменные темы ====== */
+:root{
+  --brand-1: #7c3aed; /* фиолетовый акцент */
+  --brand-2: #6d28d9;
+  --brand-3: #a78bfa;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --bg: #f7f7fb;
+  --card: #ffffff;
+  --radius: 14px;
+  --shadow: 0 8px 24px rgba(31, 41, 55, .08);
+  --shadow-soft: 0 6px 18px rgba(31,41,55,.06);
+}
+
+/* ====== Общий фон и шрифт ====== */
+html, body {
+  height: 100%;
+  background:
+    radial-gradient(1000px 600px at 10% -20%, rgba(124,58,237,.08), transparent 60%),
+    radial-gradient(800px 500px at 110% 0%, rgba(99,102,241,.08), transparent 60%),
+    var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.container-narrow { max-width: 1080px; }
+
+/* ====== Навбар ====== */
+.navbar.bg-brand {
+  background: linear-gradient(135deg, var(--brand-1), var(--brand-2));
+}
+.shadow-brand {
+  box-shadow: 0 10px 30px rgba(124,58,237,.25);
+}
+.navbar .nav-link {
+  color: #eef;
+  font-weight: 500;
+  border-radius: 10px;
+  padding: .5rem .75rem;
+  transition: background .2s ease, color .2s ease;
+}
+.navbar .nav-link:hover { background: rgba(255,255,255,.12); color: #fff; }
+.navbar .nav-link.active { background: rgba(255,255,255,.22); color: #fff; }
+
+/* ====== Карточки/контейнеры ====== */
+.bg-white, .card, .modal-content {
+  background: var(--card) !important;
+  border: 1px solid rgba(17,24,39,.06) !important;
+  border-radius: var(--radius) !important;
+}
+.shadow-sm { box-shadow: var(--shadow-soft) !important; }
+.shadow-soft { box-shadow: var(--shadow-soft) !important; }
+.rounded { border-radius: var(--radius) !important; }
+
+/* ====== Заголовки ====== */
+h1,h2,h3,h4 { letter-spacing: .2px; }
+
+/* ====== Кнопки ====== */
+.btn {
+  border-radius: 12px;
+  font-weight: 600;
+  transition: transform .04s ease, box-shadow .2s ease;
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary {
+  background: linear-gradient(135deg, var(--brand-1), var(--brand-2));
+  border: none;
+  box-shadow: 0 8px 18px rgba(124,58,237,.3);
+}
+.btn-primary:hover { filter: brightness(1.03); }
+.btn-outline-primary {
+  color: var(--brand-1);
+  border-color: var(--brand-3);
+}
+.btn-outline-primary:hover {
+  background: rgba(124,58,237,.08);
+  border-color: var(--brand-1);
+}
+
+/* ====== Таблицы ====== */
+.table {
+  --bs-table-bg: transparent;
+  margin-bottom: 0;
+}
+.table thead th {
+  color: var(--muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: .78rem;
+  letter-spacing: .06em;
+  border-bottom: 1px solid rgba(17,24,39,.08);
+}
+.table tbody tr {
+  border-bottom: 1px solid rgba(17,24,39,.06);
+  transition: background .15s ease;
+}
+.table-hover tbody tr:hover {
+  background: rgba(124,58,237,.04);
+}
+.table td, .table th { padding: .9rem .9rem; }
+
+/* ====== Формы ====== */
+.form-control, .form-select, input[type="date"], input[type="datetime-local"] {
+  border-radius: 12px !important;
+  border: 1px solid rgba(17,24,39,.12);
+  background: #fff;
+  transition: box-shadow .15s ease, border-color .15s ease;
+}
+.form-control:focus, .form-select:focus,
+input[type="date"]:focus, input[type="datetime-local"]:focus {
+  border-color: var(--brand-3);
+  box-shadow: 0 0 0 4px rgba(124,58,237,.15);
+}
+label.form-label { font-weight: 600; color: var(--muted); }
+
+/* ====== Бэйджи/алерты ====== */
+.badge.text-bg-warning {
+  background: linear-gradient(135deg, #fde68a, #f59e0b) !important;
+  color: #111 !important;
+  border: none;
+}
+.alert { border-radius: 12px; }
+
+/* ====== Календарь (слоты) ====== */
+.table .btn-outline-success {
+  border-color: rgba(16,185,129,.4);
+}
+.table .btn-outline-success:hover {
+  background: rgba(16,185,129,.12);
+  border-color: rgba(16,185,129,.6);
+}
+
+/* ====== Пагинация ====== */
+.pagination .page-link {
+  border-radius: 10px !important;
+  border: 1px solid rgba(17,24,39,.12);
+}
+.pagination .page-item.active .page-link {
+  background: linear-gradient(135deg, var(--brand-1), var(--brand-2));
+  border: none;
+}
+
+/* ====== Футер ====== */
+.footer {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 50px; /* высота футера */
+    background-color: #fafafa;
+    padding: 10px;
+    text-align: center;
+   
+  
+  border-top: 1px solid rgba(17,24,39,.06);
+  backdrop-filter: blur(2px);
+}
+
+/* ====== Мелкие улучшения ====== */
+.btn-group .btn { border-radius: 10px !important; }
+.form-inline-gap > * { margin-right: .5rem; }
+
+
+.fullscreen-bg {
+  background-image: url("https://s0.rbk.ru/v6_top_pics/resized/1440xH/media/img/1/97/756690413701971.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  width: 100%;
+  height: 100vh;   /* вот ключевое отличие */
+}

@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% load tz %}
+{% load forms_extras %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+  <div class="btn-group" role="group">
+    <a class="btn btn-outline-secondary"
+       href="{% url 'calendar_day' %}?date={{ prev_date|date:'Y-m-d' }}{% if selected_master %}&master={{ selected_master.id }}{% endif %}">&larr; Вчера</a>
+    <a class="btn btn-outline-secondary"
+       href="{% url 'calendar_day' %}?date={% now 'Y-m-d' %}{% if selected_master %}&master={{ selected_master.id }}{% endif %}">Сегодня</a>
+    <a class="btn btn-outline-secondary"
+       href="{% url 'calendar_day' %}?date={{ next_date|date:'Y-m-d' }}{% if selected_master %}&master={{ selected_master.id }}{% endif %}">Завтра &rarr;</a>
+  </div>
+
+  <form class="d-flex gap-2" method="get" action="{% url 'calendar_day' %}">
+    <input type="date" class="form-control" name="date" value="{{ current_date|date:'Y-m-d' }}">
+    <select class="form-select" name="master">
+      {% for m in masters %}
+      <option value="{{ m.id }}" {% if selected_master and selected_master.id == m.id %}selected{% endif %}>
+        {{ m.full_name }}
+      </option>
+      {% endfor %}
+    </select>
+    <button class="btn btn-primary">Показать</button>
+  </form>
+</div>
+
+<div class="bg-white rounded shadow-sm p-3">
+  <div class="d-flex justify-content-between align-items-center mb-2">
+    <h2 class="h5 m-0">
+      {{ current_date|date:"d.m.Y" }}{% if selected_master %} • {{ selected_master.full_name }}{% endif %}
+    </h2>
+    <a class="btn btn-sm btn-outline-primary"
+       href="{% url 'appointments_create' %}{% if selected_master %}?master={{ selected_master.id }}{% endif %}">+ Новая запись</a>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-sm table-hover align-middle mb-0">
+      <thead>
+        <tr>
+          <th style="width:140px;">Время</th>
+          <th>Статус</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for t in slots %}
+          {% with ap=occupied|dict_get:t %}
+          <tr class="{% if ap %}table-warning{% endif %}">
+            <td>{{ t|date:"H:i" }}</td>
+            <td>
+              {% if ap %}
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                  <span class="badge text-bg-warning">Занято</span>
+                  <strong>{{ ap.client.full_name }}</strong>
+                  <span class="text-muted">• {{ ap.service.name }} (до {{ ap.end_time|date:"H:i" }})</span>
+                </div>
+              {% else %}
+                {# формируем ISO-дату ОДНИМ фильтром date и экранируем T #}
+                {% with start_iso=t|date:"Y-m-d\\TH:i" %}
+                  <a class="btn btn-sm btn-outline-success"
+                    href="{% url 'appointments_create' %}?start={{ start_iso }}{% if selected_master %}&master={{ selected_master.id }}{% endif %}">
+                    Записать
+                  </a>
+                {% endwith %}
+              {% endif %}
+            </td>
+          </tr>
+          {% endwith %}
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

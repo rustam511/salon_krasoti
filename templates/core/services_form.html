@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load forms_extras %}
+{% block content %}
+
+<h1 class="h4 mb-3">{{ object|default_if_none:"Новая услуга" }}</h1>
+<form method="post" class="bg-white p-3 rounded shadow-sm">
+  {% csrf_token %}
+  <div class="mb-3">
+    <label class="form-label">Название</label>
+    {{ form.name|add_class:"form-control" }}
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Длительность (мин)</label>
+    {{ form.duration_min|add_class:"form-control" }}
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Цена</label>
+    {{ form.price|add_class:"form-control" }}
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Мастера (обязательно)</label>
+    {{ form.masters }}
+    {% if form.errors.masters %}
+    <div class="text-danger small">{{ form.errors.masters }}</div>
+    {% endif %}
+  </div>
+  <button class="btn btn-primary">Сохранить</button>
+  <a class="btn btn-secondary" href="{% url 'services_list' %}">Отмена</a>
+</form>
+{% endblock %}
